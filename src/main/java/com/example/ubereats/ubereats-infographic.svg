@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1280" height="720" fill="#f6f8fa"/>
+  <text x="640" y="64" text-anchor="middle" font-size="36" font-weight="700" fill="#172133">HLD: Uber Eats Homepage — Geohashing &amp; SQL</text>
+  <text x="640" y="98" text-anchor="middle" font-size="18" fill="#526074">com.example.ubereats · PostgreSQL + PostGIS + Redis Geo-Cell Cache</text>
+
+  <!-- Architecture Flow Row -->
+  <g transform="translate(64,148)">
+    <rect x="0" y="0" width="190" height="118" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="95" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">User App</text>
+    <text x="95" y="76" text-anchor="middle" font-size="13" fill="#526074">(lat, lon) + filters</text>
+    <text x="95" y="96" text-anchor="middle" font-size="12" fill="#64748b">p99 &lt; 150–200 ms</text>
+
+    <line x1="190" y1="59" x2="228" y2="59" stroke="#64748b" stroke-width="2.5"/>
+    <polygon points="228,53 240,59 228,65" fill="#64748b"/>
+
+    <rect x="242" y="0" width="210" height="118" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <text x="347" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">Homepage Service</text>
+    <text x="347" y="74" text-anchor="middle" font-size="13" fill="#526074">Encode geohash6 +</text>
+    <text x="347" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">8 neighbors (9 cells)</text>
+
+    <line x1="452" y1="59" x2="490" y2="59" stroke="#64748b" stroke-width="2.5"/>
+    <polygon points="490,53 502,59 490,65" fill="#64748b"/>
+
+    <rect x="504" y="0" width="196" height="118" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="602" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#92400e">Redis Cache</text>
+    <text x="602" y="74" text-anchor="middle" font-size="13" fill="#526074">Geo-cell lists</text>
+    <text x="602" y="94" text-anchor="middle" font-size="12" fill="#92400e">TTL 30–120 s</text>
+
+    <line x1="700" y1="59" x2="738" y2="59" stroke="#64748b" stroke-width="2.5"/>
+    <polygon points="738,53 750,59 738,65" fill="#64748b"/>
+
+    <rect x="752" y="0" width="198" height="118" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="851" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">PostgreSQL</text>
+    <text x="851" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">+ PostGIS Replicas</text>
+    <text x="851" y="94" text-anchor="middle" font-size="12" fill="#526074">B-Tree + GiST spatial</text>
+
+    <line x1="950" y1="59" x2="988" y2="59" stroke="#64748b" stroke-width="2.5"/>
+    <polygon points="988,53 1000,59 988,65" fill="#64748b"/>
+
+    <rect x="1002" y="0" width="150" height="118" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+    <text x="1077" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">ETA &amp; Rank</text>
+    <text x="1077" y="74" text-anchor="middle" font-size="13" fill="#526074">Paginated</text>
+    <text x="1077" y="94" text-anchor="middle" font-size="13" fill="#526074">feed cards</text>
+  </g>
+
+  <!-- Bottom Left: 9-Cell Geohash Grid -->
+  <rect x="64" y="306" width="520" height="356" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="96" y="346" font-size="19" font-weight="700" fill="#172133">9-Cell Geohash Lookup (Precision 6)</text>
+  <text x="96" y="372" font-size="14" fill="#526074">Avoids missing restaurants right across a cell boundary (~1.2 × 0.6 km).</text>
+
+  <g transform="translate(154,398)">
+    <rect x="0" y="0" width="110" height="66" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="114" y="0" width="110" height="66" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="228" y="0" width="110" height="66" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="0" y="70" width="110" height="66" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="114" y="70" width="110" height="66" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+    <rect x="228" y="70" width="110" height="66" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="0" y="140" width="110" height="66" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="114" y="140" width="110" height="66" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+    <rect x="228" y="140" width="110" height="66" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+
+    <text x="169" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">center</text>
+    <!-- User pin near boundary -->
+    <circle cx="212" cy="88" r="8" fill="#dc2626"/>
+    <!-- Nearby restaurant across border -->
+    <circle cx="242" cy="88" r="7" fill="#2563eb"/>
+    <line x1="212" y1="88" x2="242" y2="88" stroke="#172133" stroke-width="1.5" stroke-dasharray="3 2"/>
+  </g>
+  <text x="324" y="636" text-anchor="middle" font-size="13" fill="#526074"><tspan fill="#dc2626" font-weight="700">●</tspan> User near edge   ·   <tspan fill="#2563eb" font-weight="700">●</tspan> Restaurant 50m away in neighbor cell</text>
+
+  <!-- Bottom Right: Defending SQL over NoSQL -->
+  <rect x="616" y="306" width="600" height="356" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="616" y="306" width="600" height="44" rx="14" fill="#2563eb"/>
+  <rect x="616" y="336" width="600" height="14" fill="#2563eb"/>
+  <text x="648" y="335" font-size="18" font-weight="700" fill="#fff">Why SQL (PostgreSQL) Over NoSQL</text>
+
+  <g font-size="15" fill="#172133">
+    <text x="648" y="392" font-weight="700" fill="#1e40af">1. Rich filters &amp; joins</text>
+    <text x="648" y="416" font-size="14" fill="#526074">Filter geohash6 IN (9 cells), cuisine, rating, price, and open hours cleanly.</text>
+
+    <text x="648" y="460" font-weight="700" fill="#1e40af">2. ACID checkout &amp; pricing</text>
+    <text x="648" y="484" font-size="14" fill="#526074">Orders, coupons, and menu availability update atomically with constraints.</text>
+
+    <text x="648" y="528" font-weight="700" fill="#1e40af">3. Read scaling is proven</text>
+    <text x="648" y="552" font-size="14" fill="#526074">Merchant writes are low; Redis + city-sharded read replicas serve homepage traffic.</text>
+
+    <text x="648" y="596" font-weight="700" fill="#0f766e">4. Use NoSQL only where it fits</text>
+    <text x="648" y="620" font-size="14" fill="#526074">Redis for geo-cell/ETA cache; Kafka + Cassandra/ClickHouse for clickstream.</text>
+  </g>
+</svg>

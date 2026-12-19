@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1280" height="720" fill="#f6f8fa"/>
+  <text x="640" y="64" text-anchor="middle" font-size="36" font-weight="700" fill="#172133">Number of Islands — BFS, DFS &amp; Union-Find</text>
+  <text x="640" y="98" text-anchor="middle" font-size="18" fill="#526074">com.example.numberofislands · Strict Non-Mutating Java</text>
+
+  <!-- Grid visual -->
+  <rect x="64" y="142" width="440" height="390" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="96" y="180" font-size="18" font-weight="700" fill="#172133">4-Directional Grid (3 Islands)</text>
+  <g transform="translate(106,204)">
+    <!-- Row 0 -->
+    <rect x="0" y="0" width="68" height="68" rx="8" fill="#0d9488"/><text x="34" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">1</text>
+    <rect x="74" y="0" width="68" height="68" rx="8" fill="#0d9488"/><text x="108" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">1</text>
+    <rect x="148" y="0" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="182" y="42" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <rect x="222" y="0" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="256" y="42" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <rect x="296" y="0" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="330" y="42" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <!-- Row 1 -->
+    <rect x="0" y="74" width="68" height="68" rx="8" fill="#0d9488"/><text x="34" y="116" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">1</text>
+    <rect x="74" y="74" width="68" height="68" rx="8" fill="#0d9488"/><text x="108" y="116" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">1</text>
+    <rect x="148" y="74" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="182" y="116" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <rect x="222" y="74" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="256" y="116" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <rect x="296" y="74" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="330" y="116" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <!-- Row 2 -->
+    <rect x="0" y="148" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="34" y="190" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <rect x="74" y="148" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="108" y="190" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <rect x="148" y="148" width="68" height="68" rx="8" fill="#2563eb"/><text x="182" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">1</text>
+    <rect x="222" y="148" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="256" y="190" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <rect x="296" y="148" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="330" y="190" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <!-- Row 3 -->
+    <rect x="0" y="222" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="34" y="264" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <rect x="74" y="222" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="108" y="264" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <rect x="148" y="222" width="68" height="68" rx="8" fill="#e2e8f0"/><text x="182" y="264" text-anchor="middle" font-size="22" fill="#64748b">0</text>
+    <rect x="222" y="222" width="68" height="68" rx="8" fill="#d97706"/><text x="256" y="264" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">1</text>
+    <rect x="296" y="222" width="68" height="68" rx="8" fill="#d97706"/><text x="330" y="264" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">1</text>
+  </g>
+
+  <!-- 3 Approach Cards -->
+  <rect x="536" y="142" width="680" height="118" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="568" y="182" font-size="20" font-weight="700" fill="#0f766e">1. Iterative BFS (ArrayDeque) — Safest Default</text>
+  <text x="568" y="212" font-size="15" fill="#334155">Uses boolean[][] visited (does not mutate input).</text>
+  <text x="568" y="236" font-size="14" fill="#64748b">Zero StackOverflowError risk on huge grids · O(R × C)</text>
+
+  <rect x="536" y="278" width="680" height="118" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="568" y="318" font-size="20" font-weight="700" fill="#1e40af">2. Recursive DFS — Concise Textbook</text>
+  <text x="568" y="348" font-size="15" fill="#334155">Mark visited[r][c] = true, then recurse up/down/left/right.</text>
+  <text x="568" y="372" font-size="14" fill="#64748b">Easy to write in interviews · O(R × C) time &amp; space</text>
+
+  <rect x="536" y="414" width="680" height="118" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text x="568" y="454" font-size="20" font-weight="700" fill="#92400e">3. Union-Find (DSU) — Dynamic Streams</text>
+  <text x="568" y="484" font-size="15" fill="#334155">Activate each '1' cell and union with top &amp; left land neighbors.</text>
+  <text x="568" y="508" font-size="14" fill="#64748b">Best for online updates · O(R × C × α(R × C))</text>
+
+  <!-- Bottom note -->
+  <rect x="64" y="564" width="1152" height="96" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="96" y="602" font-size="17" font-weight="700" fill="#172133">Interview tip</text>
+  <text x="96" y="632" font-size="15" fill="#526074">Diagonal '1' cells are separate islands. Always validate null/empty/jagged grids and avoid mutating input arrays unless permitted.</text>
+</svg>

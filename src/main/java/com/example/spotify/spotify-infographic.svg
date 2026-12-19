@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1280" height="720" fill="#f6f8fa"/>
+  <text x="640" y="64" text-anchor="middle" font-size="36" font-weight="700" fill="#172133">Spotify LLD — Catalog, Playlists &amp; Playback</text>
+  <text x="640" y="98" text-anchor="middle" font-size="18" fill="#526074">com.example.spotify · Strategy Pattern Search &amp; Per-User Player State</text>
+
+  <!-- Service hub -->
+  <rect x="440" y="146" width="400" height="90" rx="14" fill="#172133"/>
+  <text x="640" y="186" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">SpotifyService</text>
+  <text x="640" y="214" text-anchor="middle" font-size="14" fill="#cbd5e1">Central coordinator (catalog · playlists · players)</text>
+
+  <line x1="510" y1="236" x2="230" y2="296" stroke="#64748b" stroke-width="2"/>
+  <line x1="640" y1="236" x2="640" y2="296" stroke="#64748b" stroke-width="2"/>
+  <line x1="770" y1="236" x2="1050" y2="296" stroke="#64748b" stroke-width="2"/>
+
+  <!-- 3 Core Domain Cards -->
+  <rect x="64" y="296" width="352" height="220" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="92" y="338" font-size="20" font-weight="700" fill="#1e40af">Song &amp; Playlist</text>
+  <text x="92" y="374" font-size="14" fill="#334155">• Song (immutable record)</text>
+  <text x="92" y="400" font-size="14" fill="#334155">  id, title, artist, genre, duration</text>
+  <text x="92" y="438" font-size="14" fill="#334155">• Playlist (ordered user list)</text>
+  <text x="92" y="464" font-size="14" fill="#334155">  addSong · removeSong · getSongs</text>
+
+  <rect x="464" y="296" width="352" height="220" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="492" y="338" font-size="20" font-weight="700" fill="#0f766e">SearchStrategy</text>
+  <text x="492" y="374" font-size="14" fill="#334155">Extensible Strategy Pattern:</text>
+  <text x="492" y="406" font-size="15" font-weight="600" fill="#0f766e">• byTitle()</text>
+  <text x="492" y="434" font-size="15" font-weight="600" fill="#0f766e">• byArtist()</text>
+  <text x="492" y="462" font-size="15" font-weight="600" fill="#0f766e">• byGenre()</text>
+  <text x="492" y="492" font-size="12" fill="#64748b">Plug in new filters without editing service</text>
+
+  <rect x="864" y="296" width="352" height="220" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text x="892" y="338" font-size="20" font-weight="700" fill="#92400e">PlayerState (per user)</text>
+  <text x="892" y="374" font-size="14" fill="#334155">• queue &amp; currentIndex</text>
+  <text x="892" y="402" font-size="14" fill="#334155">• STOPPED / PLAYING / PAUSED</text>
+  <text x="892" y="430" font-size="14" fill="#334155">• play · pause · resume</text>
+  <text x="892" y="458" font-size="14" fill="#334155">• next · previous · repeat</text>
+
+  <!-- Bottom extension bar -->
+  <rect x="64" y="556" width="1152" height="96" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="96" y="594" font-size="17" font-weight="700" fill="#172133">Scale &amp; extension ideas</text>
+  <text x="96" y="624" font-size="15" fill="#526074">Shuffle index queue  ·  Object storage (S3 + CDN) for audio blobs  ·  Inverted search index  ·  Sliding-window top-played charts</text>
+</svg>

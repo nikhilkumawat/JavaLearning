@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1280" height="720" fill="#f6f8fa"/>
+  <text x="640" y="64" text-anchor="middle" font-size="36" font-weight="700" fill="#172133">HLD: Distributed URL Shortener</text>
+  <text x="640" y="98" text-anchor="middle" font-size="18" fill="#526074">com.example.urlshortener · Multi-Region Replication &amp; Snowflake Base62 IDs</text>
+
+  <!-- Snowflake Bit Layout -->
+  <rect x="64" y="138" width="1152" height="148" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="96" y="174" font-size="18" font-weight="700" fill="#172133">Collision-Free 64-Bit Snowflake ID  →  Base62 Encode (6–8 chars, 62⁷ ≈ 3.5T codes)</text>
+  <g transform="translate(96,196)">
+    <rect x="0" y="0" width="52" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="26" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">1 sign</text>
+    <rect x="58" y="0" width="440" height="58" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="278" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">41 bits timestamp (~69 yrs)</text>
+    <rect x="504" y="0" width="180" height="58" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text x="594" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">5 bits regionId</text>
+    <rect x="690" y="0" width="180" height="58" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="780" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">5 bits workerId</text>
+    <rect x="876" y="0" width="212" height="58" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/><text x="982" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#5b21b6">12 bits seq (4096/ms)</text>
+  </g>
+
+  <!-- Multi-Region Replication -->
+  <rect x="64" y="316" width="1152" height="218" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="96" y="352" font-size="18" font-weight="700" fill="#172133">Active-Active Multi-Region Architecture (Geo-DNS Routing)</text>
+
+  <g transform="translate(106,378)">
+    <rect x="0" y="0" width="300" height="128" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="150" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#1e40af">Region 1: us-east</text>
+    <text x="150" y="66" text-anchor="middle" font-size="13" fill="#334155">regionId = 1 · Local writes</text>
+    <text x="150" y="92" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="600">CDN / Redis Edge + DB</text>
+
+    <rect x="384" y="0" width="300" height="128" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+    <text x="534" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">Region 2: eu-west</text>
+    <text x="534" y="66" text-anchor="middle" font-size="13" fill="#334155">regionId = 2 · Local writes</text>
+    <text x="534" y="92" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="600">CDN / Redis Edge + DB</text>
+
+    <rect x="768" y="0" width="300" height="128" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="918" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#92400e">Region 3: ap-south</text>
+    <text x="918" y="66" text-anchor="middle" font-size="13" fill="#334155">regionId = 3 · Local writes</text>
+    <text x="918" y="92" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="600">CDN / Redis Edge + DB</text>
+
+    <line x1="300" y1="64" x2="384" y2="64" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <line x1="684" y1="64" x2="768" y2="64" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="342" y="54" text-anchor="middle" font-size="11" fill="#526074">async</text>
+    <text x="726" y="54" text-anchor="middle" font-size="11" fill="#526074">async</text>
+  </g>
+
+  <!-- Bottom 3 Cards -->
+  <rect x="64" y="564" width="368" height="100" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="90" y="602" font-size="17" font-weight="700" fill="#172133">Read-after-write miss</text>
+  <text x="90" y="630" font-size="14" fill="#526074">Extract regionId from ID and fall back</text>
+  <text x="90" y="648" font-size="14" fill="#526074">once to the origin region.</text>
+
+  <rect x="456" y="564" width="368" height="100" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="482" y="602" font-size="17" font-weight="700" fill="#172133">301 vs 302 Redirect</text>
+  <text x="482" y="630" font-size="14" fill="#526074">301: browser caches (less load).</text>
+  <text x="482" y="648" font-size="14" fill="#526074">302: hits server (accurate analytics).</text>
+
+  <rect x="848" y="564" width="368" height="100" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="874" y="602" font-size="17" font-weight="700" fill="#172133">Scale &amp; safety</text>
+  <text x="874" y="630" font-size="14" fill="#526074">TTL expiration, custom alias check,</text>
+  <text x="874" y="648" font-size="14" fill="#526074">rate limits, Kafka click analytics.</text>
+</svg>

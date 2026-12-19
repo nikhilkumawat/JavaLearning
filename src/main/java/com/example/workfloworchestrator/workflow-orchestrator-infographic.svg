@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1280" height="720" fill="#f6f8fa"/>
+  <text x="640" y="64" text-anchor="middle" font-size="36" font-weight="700" fill="#172133">HLD: Generic Workflow Orchestrator</text>
+  <text x="640" y="98" text-anchor="middle" font-size="18" fill="#526074">com.example.workfloworchestrator · Modeled After AWS Step Functions</text>
+
+  <!-- Main Architecture Flow -->
+  <g transform="translate(64,148)">
+    <rect x="0" y="20" width="220" height="150" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="110" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#1e40af">Definition Store</text>
+    <text x="110" y="98" text-anchor="middle" font-size="13" fill="#526074">Versioned JSON DAG</text>
+    <text x="110" y="122" text-anchor="middle" font-size="12" fill="#64748b">TASK · CHOICE · WAIT</text>
+    <text x="110" y="142" text-anchor="middle" font-size="12" fill="#64748b">PARALLEL · SUCCEED · FAIL</text>
+
+    <line x1="220" y1="95" x2="268" y2="95" stroke="#64748b" stroke-width="2.5"/>
+    <polygon points="268,89 282,95 268,101" fill="#64748b"/>
+
+    <rect x="284" y="0" width="286" height="190" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+    <rect x="284" y="0" width="286" height="40" rx="12" fill="#0d9488"/>
+    <rect x="284" y="26" width="286" height="14" fill="#0d9488"/>
+    <text x="427" y="27" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Execution Engine</text>
+    <text x="427" y="76" text-anchor="middle" font-size="14" font-weight="600" fill="#172133">Event-Sourced State Machine</text>
+    <text x="427" y="106" text-anchor="middle" font-size="13" fill="#526074">Appends every event to</text>
+    <text x="427" y="126" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="600">Durable History Log</text>
+    <text x="427" y="160" text-anchor="middle" font-size="12" fill="#64748b">Crash-safe replay + cycle guard</text>
+
+    <line x1="570" y1="95" x2="618" y2="95" stroke="#64748b" stroke-width="2.5"/>
+    <polygon points="618,89 632,95 618,101" fill="#64748b"/>
+
+    <rect x="634" y="20" width="220" height="150" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="744" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#92400e">Task Queue + Timers</text>
+    <text x="744" y="98" text-anchor="middle" font-size="13" fill="#526074">SQS / Kafka + Scheduler</text>
+    <text x="744" y="124" text-anchor="middle" font-size="12" fill="#92400e">Backoff · Heartbeat · DLQ</text>
+
+    <line x1="854" y1="95" x2="902" y2="95" stroke="#64748b" stroke-width="2.5"/>
+    <polygon points="902,89 916,95 902,101" fill="#64748b"/>
+
+    <rect x="918" y="20" width="234" height="150" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="1035" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#1e40af">Worker Fleet</text>
+    <text x="1035" y="98" text-anchor="middle" font-size="13" fill="#526074">Stateless executors</text>
+    <text x="1035" y="124" text-anchor="middle" font-size="12" fill="#1e40af">Idempotent (exec, step, try)</text>
+  </g>
+
+  <!-- Sample State Path -->
+  <rect x="64" y="382" width="1152" height="114" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="96" y="418" font-size="16" font-weight="700" fill="#172133">Sample Execution Path (WorkflowOrchestratorDemo)</text>
+  <g transform="translate(110,434)">
+    <rect x="0" y="0" width="180" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="90" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">charge (retry=2)</text>
+    <text x="196" y="28" font-size="20" fill="#64748b">→</text>
+    <rect x="224" y="0" width="190" height="44" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="319" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">checkAmount (CHOICE)</text>
+    <text x="430" y="28" font-size="20" fill="#64748b">→</text>
+    <rect x="458" y="0" width="160" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="538" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">notify (TASK)</text>
+    <text x="634" y="28" font-size="20" fill="#64748b">→</text>
+    <rect x="662" y="0" width="160" height="44" rx="8" fill="#ccfbf1" stroke="#0d9488"/><text x="742" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">done (SUCCEED)</text>
+    <rect x="870" y="0" width="180" height="44" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="960" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">else → reject (FAIL)</text>
+  </g>
+
+  <!-- Bottom Two Mode Cards -->
+  <rect x="64" y="528" width="560" height="128" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="96" y="568" font-size="19" font-weight="700" fill="#0f766e">Standard Workflows</text>
+  <text x="96" y="600" font-size="15" fill="#334155">Durable, long-running (up to 1 year), exact-once transitions.</text>
+  <text x="96" y="626" font-size="14" fill="#64748b">Full replayable execution history log for audits &amp; recovery.</text>
+
+  <rect x="656" y="528" width="560" height="128" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="688" y="568" font-size="19" font-weight="700" fill="#1e40af">Express Workflows</text>
+  <text x="688" y="600" font-size="15" fill="#334155">High-throughput, short-running (seconds to minutes).</text>
+  <text x="688" y="626" font-size="14" fill="#64748b">Lower storage cost for streaming/API orchestration.</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1280" height="720" fill="#f6f8fa"/>
+  <text x="640" y="64" text-anchor="middle" font-size="36" font-weight="700" fill="#172133">Java Code Review — 6 Runtime Gotchas</text>
+  <text x="640" y="98" text-anchor="middle" font-size="18" fill="#526074">com.example.javacodereview · Exact Output, Root Cause &amp; Safe Fix</text>
+
+  <!-- 2x3 Grid -->
+  <g transform="translate(64,142)">
+    <rect x="0" y="0" width="368" height="234" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="26" y="42" font-size="18" font-weight="700" fill="#1e40af">1. Integer Cache Trap</text>
+    <text x="26" y="80" font-size="14" font-family="monospace" fill="#172133">127 == 127 → true</text>
+    <text x="26" y="106" font-size="14" font-family="monospace" fill="#dc2626">128 == 128 → false</text>
+    <text x="26" y="148" font-size="13" fill="#526074">Boxed cache only covers [-128, 127].</text>
+    <text x="26" y="196" font-size="14" font-weight="700" fill="#0f766e">Fix: Use .equals() for wrappers.</text>
+
+    <rect x="392" y="0" width="368" height="234" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+    <text x="418" y="42" font-size="18" font-weight="700" fill="#b91c1c">2. finally Overrides return</text>
+    <text x="418" y="80" font-size="14" font-family="monospace" fill="#172133">try { return "A"; }</text>
+    <text x="418" y="106" font-size="14" font-family="monospace" fill="#dc2626">finally { return "B"; }</text>
+    <text x="418" y="148" font-size="13" fill="#526074">Returns "B" and swallows exceptions.</text>
+    <text x="418" y="196" font-size="14" font-weight="700" fill="#0f766e">Fix: Never return inside finally.</text>
+
+    <rect x="784" y="0" width="368" height="234" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <text x="810" y="42" font-size="18" font-weight="700" fill="#0f766e">3. String Pool vs Heap</text>
+    <text x="810" y="80" font-size="14" font-family="monospace" fill="#172133">"hi" == new String("hi")</text>
+    <text x="810" y="106" font-size="14" font-family="monospace" fill="#dc2626">→ false</text>
+    <text x="810" y="148" font-size="13" fill="#526074">new allocates a distinct heap object.</text>
+    <text x="810" y="196" font-size="14" font-weight="700" fill="#0f766e">Fix: Compare strings with .equals().</text>
+
+    <rect x="0" y="258" width="368" height="234" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <text x="26" y="300" font-size="18" font-weight="700" fill="#92400e">4. Mutable HashMap Key</text>
+    <text x="26" y="338" font-size="14" font-family="monospace" fill="#172133">key.id = "B";</text>
+    <text x="26" y="364" font-size="14" font-family="monospace" fill="#dc2626">map.get(key) → null</text>
+    <text x="26" y="406" font-size="13" fill="#526074">Changed hashCode breaks bucket lookup.</text>
+    <text x="26" y="454" font-size="14" font-weight="700" fill="#0f766e">Fix: Keep key fields final/immutable.</text>
+
+    <rect x="392" y="258" width="368" height="234" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="418" y="300" font-size="18" font-weight="700" fill="#4338ca">5. Arrays.asList() Fixed Size</text>
+    <text x="418" y="338" font-size="14" font-family="monospace" fill="#172133">Arrays.asList("a").add("b")</text>
+    <text x="418" y="364" font-size="14" font-family="monospace" fill="#dc2626">→ UnsupportedOperationException</text>
+    <text x="418" y="406" font-size="13" fill="#526074">Backed directly by the fixed array.</text>
+    <text x="418" y="454" font-size="14" font-weight="700" fill="#0f766e">Fix: Wrap in new ArrayList&lt;&gt;(...).</text>
+
+    <rect x="784" y="258" width="368" height="234" rx="14" fill="#ffffff" stroke="#172133" stroke-width="2"/>
+    <text x="810" y="300" font-size="18" font-weight="700" fill="#172133">6. Fail-Fast For-Each Remove</text>
+    <text x="810" y="338" font-size="14" font-family="monospace" fill="#172133">for (s : list) list.remove(s)</text>
+    <text x="810" y="364" font-size="14" font-family="monospace" fill="#dc2626">→ ConcurrentModificationEx.</text>
+    <text x="810" y="406" font-size="13" fill="#526074">modCount mismatch inside iterator.</text>
+    <text x="810" y="454" font-size="14" font-weight="700" fill="#0f766e">Fix: Use Iterator.remove()/removeIf().</text>
+  </g>
+</svg>

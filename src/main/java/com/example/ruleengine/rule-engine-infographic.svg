@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1280" height="720" fill="#f6f8fa"/>
+  <text x="640" y="64" text-anchor="middle" font-size="36" font-weight="700" fill="#172133">Extensible Business Rule Engine (LLD)</text>
+  <text x="640" y="98" text-anchor="middle" font-size="18" fill="#526074">com.example.ruleengine · ThoughtSpot · Open/Closed Priority Engine</text>
+
+  <!-- Flow -->
+  <g transform="translate(64,172)">
+    <rect x="0" y="34" width="220" height="190" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="110" y="76" text-anchor="middle" font-size="20" font-weight="700" fill="#1e40af">Fact</text>
+    <text x="110" y="106" text-anchor="middle" font-size="13" fill="#526074">Immutable context map</text>
+    <rect x="24" y="126" width="172" height="72" rx="8" fill="#eff6ff"/>
+    <text x="110" y="156" text-anchor="middle" font-size="13" fill="#1e40af">tier = "VIP"</text>
+    <text x="110" y="180" text-anchor="middle" font-size="13" fill="#1e40af">amount = 750</text>
+
+    <line x1="220" y1="129" x2="274" y2="129" stroke="#64748b" stroke-width="2.5"/>
+    <polygon points="274,123 288,129 274,135" fill="#64748b"/>
+
+    <rect x="292" y="0" width="520" height="258" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <rect x="292" y="0" width="520" height="46" rx="14" fill="#0d9488"/>
+    <rect x="292" y="32" width="520" height="14" fill="#0d9488"/>
+    <text x="552" y="31" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">RuleEngine (Sorted by Priority DESC)</text>
+
+    <rect x="320" y="68" width="464" height="58" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="342" y="94" font-size="15" font-weight="700" fill="#0f766e">Rule 1: vip-discount (priority 100)</text>
+    <text x="342" y="114" font-size="13" fill="#526074">Rule.and(tier == VIP, amount &gt;= 500)  →  20% off</text>
+
+    <rect x="320" y="138" width="464" height="58" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="342" y="164" font-size="15" font-weight="700" fill="#1e40af">Rule 2: free-shipping (priority 50)</text>
+    <text x="342" y="184" font-size="13" fill="#526074">amount &gt;= 100  →  enable free shipping</text>
+
+    <text x="552" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Add new Rule implementations without editing RuleEngine</text>
+
+    <line x1="812" y1="129" x2="866" y2="129" stroke="#64748b" stroke-width="2.5"/>
+    <polygon points="866,123 880,129 866,135" fill="#64748b"/>
+
+    <rect x="884" y="34" width="268" height="190" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <text x="1018" y="76" text-anchor="middle" font-size="19" font-weight="700" fill="#92400e">EvaluationResult</text>
+    <text x="908" y="114" font-size="14" fill="#334155">matchedRules:</text>
+    <text x="908" y="138" font-size="13" font-weight="600" fill="#0f766e">[vip-discount, free-shipping]</text>
+    <text x="908" y="172" font-size="14" fill="#334155">actionsExecuted:</text>
+    <text x="908" y="196" font-size="13" font-weight="600" fill="#1e40af">[20% off, free shipping]</text>
+  </g>
+
+  <!-- Bottom 3 Cards -->
+  <rect x="64" y="488" width="368" height="162" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="92" y="530" font-size="18" font-weight="700" fill="#172133">Combinators</text>
+  <text x="92" y="564" font-size="15" fill="#526074">Compose predicates with</text>
+  <text x="92" y="590" font-size="15" font-weight="600" fill="#2563eb">Rule.and() · Rule.or() · Rule.not()</text>
+  <text x="92" y="618" font-size="13" fill="#64748b">No nested if/else chains</text>
+
+  <rect x="456" y="488" width="368" height="162" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="484" y="530" font-size="18" font-weight="700" fill="#172133">Evaluation Modes</text>
+  <text x="484" y="564" font-size="15" fill="#0f766e">• ALL_MATCHES: fire every match</text>
+  <text x="484" y="592" font-size="15" fill="#92400e">• FIRST_MATCH: stop at top match</text>
+  <text x="484" y="618" font-size="13" fill="#64748b">Deterministic tie-break by name</text>
+
+  <rect x="848" y="488" width="368" height="162" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="876" y="530" font-size="18" font-weight="700" fill="#172133">Production Extensions</text>
+  <text x="876" y="564" font-size="15" fill="#526074">• JSON/YAML rule loader</text>
+  <text x="876" y="590" font-size="15" fill="#526074">• Versioning &amp; dry-run mode</text>
+  <text x="876" y="616" font-size="15" fill="#526074">• Audit trail per evaluation</text>
+</svg>

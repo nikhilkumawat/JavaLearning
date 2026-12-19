@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1280" height="720" fill="#f6f8fa"/>
+  <text x="640" y="64" text-anchor="middle" font-size="36" font-weight="700" fill="#172133">Rippling SDE-2 — 3 Algorithmic Rounds Playbook</text>
+  <text x="640" y="98" text-anchor="middle" font-size="18" fill="#526074">com.example.algorithmrounds · Optimal Complexity · Clean Code · Full Execution</text>
+
+  <!-- Execution Flow -->
+  <g transform="translate(64,140)">
+    <rect x="0" y="0" width="212" height="96" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="106" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">1. Clarify</text>
+    <text x="106" y="64" text-anchor="middle" font-size="13" fill="#526074">Sizes, negatives, empty</text>
+    <text x="106" y="82" text-anchor="middle" font-size="12" fill="#64748b">3–5 min</text>
+
+    <rect x="235" y="0" width="212" height="96" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <text x="341" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">2. Optimal Idea</text>
+    <text x="341" y="64" text-anchor="middle" font-size="13" fill="#526074">Skip brute after naming it</text>
+    <text x="341" y="82" text-anchor="middle" font-size="12" fill="#64748b">1–2 min</text>
+
+    <rect x="470" y="0" width="212" height="96" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="576" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#4338ca">3. Clean Code</text>
+    <text x="576" y="64" text-anchor="middle" font-size="13" fill="#526074">Guards, helpers, clear names</text>
+    <text x="576" y="82" text-anchor="middle" font-size="12" fill="#64748b">20–25 min</text>
+
+    <rect x="705" y="0" width="212" height="96" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <text x="811" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#92400e">4. Dry Run</text>
+    <text x="811" y="64" text-anchor="middle" font-size="13" fill="#526074">1 normal + 2 edge cases</text>
+    <text x="811" y="82" text-anchor="middle" font-size="12" fill="#64748b">5 min</text>
+
+    <rect x="940" y="0" width="212" height="96" rx="12" fill="#ffffff" stroke="#172133" stroke-width="2"/>
+    <text x="1046" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#172133">5. Big-O Proof</text>
+    <text x="1046" y="64" text-anchor="middle" font-size="13" fill="#526074">Exact time &amp; space</text>
+    <text x="1046" y="82" text-anchor="middle" font-size="12" fill="#64748b">2 min</text>
+  </g>
+
+  <!-- 3 Included Optimal Pattern Cards -->
+  <rect x="64" y="280" width="368" height="360" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="64" y="280" width="368" height="48" rx="14" fill="#2563eb"/>
+  <rect x="64" y="314" width="368" height="14" fill="#2563eb"/>
+  <text x="248" y="312" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Pattern 1: LRU Cache</text>
+  <text x="92" y="370" font-size="15" font-weight="700" fill="#1e40af">HashMap + Doubly Linked List</text>
+  <text x="92" y="406" font-size="14" fill="#334155">• Head/tail sentinel nodes</text>
+  <text x="92" y="434" font-size="14" fill="#334155">• moveToFront() on every hit</text>
+  <text x="92" y="462" font-size="14" fill="#334155">• Evict tail.prev when full</text>
+  <rect x="92" y="544" width="312" height="58" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="248" y="578" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">get/put: O(1) · space: O(cap)</text>
+
+  <rect x="456" y="280" width="368" height="360" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <rect x="456" y="280" width="368" height="48" rx="14" fill="#0d9488"/>
+  <rect x="456" y="314" width="368" height="14" fill="#0d9488"/>
+  <text x="640" y="312" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Pattern 2: Merge Intervals</text>
+  <text x="484" y="370" font-size="15" font-weight="700" fill="#0f766e">Sort + Single Linear Sweep</text>
+  <text x="484" y="406" font-size="14" fill="#334155">• Copy input (no mutation)</text>
+  <text x="484" y="434" font-size="14" fill="#334155">• Sort by (start, end)</text>
+  <text x="484" y="462" font-size="14" fill="#334155">• Merge when next[0] &lt;= cur[1]</text>
+  <rect x="484" y="544" width="312" height="58" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="640" y="578" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">time: O(n log n) · space: O(n)</text>
+
+  <rect x="848" y="280" width="368" height="360" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <rect x="848" y="280" width="368" height="48" rx="14" fill="#d97706"/>
+  <rect x="848" y="314" width="368" height="14" fill="#d97706"/>
+  <text x="1032" y="312" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Pattern 3: Subarray Sum = K</text>
+  <text x="876" y="370" font-size="15" font-weight="700" fill="#92400e">Prefix Sum + Frequency Map</text>
+  <text x="876" y="406" font-size="14" fill="#334155">• Seed prefixCounts.put(0, 1)</text>
+  <text x="876" y="434" font-size="14" fill="#334155">• Lookup (prefixSum - target)</text>
+  <text x="876" y="462" font-size="14" fill="#334155">• Works with negative numbers</text>
+  <rect x="876" y="544" width="312" height="58" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="1032" y="578" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">time: O(n) · space: O(n)</text>
+</svg>
